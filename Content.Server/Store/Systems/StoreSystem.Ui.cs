@@ -13,6 +13,7 @@ using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Store.Systems;
 
@@ -75,13 +76,15 @@ public sealed partial class StoreSystem
     /// </summary>
     private void OnBuyRequest(EntityUid uid, StoreComponent component, StoreBuyListingMessage msg)
     {
-        var listing = component.FullListingsCatalog.FirstOrDefault(x => x.ID.Equals(msg.Listing.Id));
+        var listingMods = component.FullListingsCatalog.FirstOrNull(x => x.Data.ID.Equals(msg.Listing.Id));
 
-        if (listing == null) //make sure this listing actually exists
+        if (listingMods == null) //make sure this listing actually exists
         {
             Log.Debug("listing does not exist");
             return;
         }
+
+        var listing = listingMods.Value.Data;
 
         var buyer = msg.Actor;
 
@@ -100,7 +103,7 @@ public sealed partial class StoreSystem
         }
 
         //check that we have enough money
-        var cost = listing.Cost;
+        var cost = listingMods.Value.Cost;
         foreach (var (currency, amount) in cost)
         {
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
@@ -172,13 +175,18 @@ public sealed partial class StoreSystem
 
                 if (listing.ProductUpgradeId != null)
                 {
-                    foreach (var upgradeListing in component.FullListingsCatalog)
+                    for (var i = 0; i < component.FullListingsCatalog.Count; i++)
                     {
-                        if (upgradeListing.ID == listing.ProductUpgradeId)
+                        var listingDataMods = component.FullListingsCatalog[i];
+                        if (listingDataMods.Data.ID != listing.ProductUpgradeId)
+                            continue;
+
+                        listingDataMods.Data = listingDataMods.Data with
                         {
-                            upgradeListing.ProductActionEntity = actionId.Value;
-                            break;
-                        }
+                            ProductActionEntity = actionId.Value
+                        };
+                        component.FullListingsCatalog[i] = listingDataMods;
+                        break;
                     }
                 }
             }
@@ -244,7 +252,7 @@ public sealed partial class StoreSystem
 
         var buyFinished = new StoreBuyFinishedEvent
         {
-            PurchasedItem = listing,
+            PurchasedItem = listingMods.Value,
             StoreUid = uid
         };
         RaiseLocalEvent(ref buyFinished);
@@ -373,7 +381,7 @@ public sealed partial class StoreSystem
 /// <param name="StoreUid">EntityUid on which store is placed.</param>
 /// <param name="PurchasedItem">ListingItem that was purchased.</param>
 [ByRefEvent]
-public readonly record struct StoreBuyFinishedEvent(
+public record struct StoreBuyFinishedEvent(
     EntityUid StoreUid,
     ListingDataWithCostModifiers PurchasedItem
 );

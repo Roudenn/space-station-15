@@ -24,14 +24,14 @@ public abstract partial class SharedStoreSystem
             foreach (var previousStateListingItem in previousState)
             {
                 if (!previousStateListingItem.IsCostModified
-                    || !TryGetListing(newState, previousStateListingItem.ID, out var found))
+                    || !TryGetListing(newState, previousStateListingItem.Data.ID, out var found))
                 {
                     continue;
                 }
 
                 foreach (var (modifierSourceId, costModifier) in previousStateListingItem.CostModifiersBySourceId)
                 {
-                    found.AddCostModifier(modifierSourceId, costModifier);
+                    found.Value.AddCostModifier(modifierSourceId, costModifier);
                 }
             }
         }
@@ -48,7 +48,7 @@ public abstract partial class SharedStoreSystem
         var clones = new HashSet<ListingDataWithCostModifiers>();
         foreach (var prototype in ProtoMan.EnumeratePrototypes<ListingPrototype>())
         {
-            clones.Add(new ListingDataWithCostModifiers(prototype));
+            clones.Add(new ListingDataWithCostModifiers(prototype.Data));
         }
 
         return clones;
@@ -79,7 +79,7 @@ public abstract partial class SharedStoreSystem
     /// <returns>Whether or not the listing was add successfully</returns>
     public bool TryAddListing(StoreComponent component, ListingPrototype listing)
     {
-        return component.FullListingsCatalog.Add(new ListingDataWithCostModifiers(listing));
+        return component.FullListingsCatalog.Add(new ListingDataWithCostModifiers(listing.Data));
     }
 
     /// <summary>
@@ -100,7 +100,7 @@ public abstract partial class SharedStoreSystem
     /// <param name="buyer">Either the account owner, user, or an inanimate object (e.g., surplus bundle)</param>
     /// <param name="listings">All of the listings that are available. If null, will just get all listings from the prototypes.</param>
     /// <param name="categories">What categories to filter by.</param>
-    /// <param name="storeEntity">The physial entity of the store. Can be null.</param>
+    /// <param name="storeEntity">The physical entity of the store. Can be null.</param>
     /// <returns>The available listings.</returns>
     public IEnumerable<ListingDataWithCostModifiers> GetAvailableListings(
         EntityUid buyer,
@@ -111,8 +111,10 @@ public abstract partial class SharedStoreSystem
     {
         listings ??= GetAllListings();
 
-        foreach (var listing in listings)
+        foreach (var listingModSet in listings)
         {
+            var listingMods = listingModSet;
+            var listing = listingModSet.Data;
             if (!ListingHasCategory(listing, categories))
                 continue;
 
@@ -135,13 +137,13 @@ public abstract partial class SharedStoreSystem
                     }
                 }
 
-                listing.Locked = locked && !failed;
+                listingMods = listingMods with { Locked = locked && !failed };
 
                 if (failed)
                     continue;
             }
 
-            yield return listing;
+            yield return listingMods;
         }
     }
 
@@ -174,18 +176,18 @@ public abstract partial class SharedStoreSystem
         return false;
     }
 
-    private bool TryGetListing(IReadOnlyCollection<ListingDataWithCostModifiers> collection, string listingId, [MaybeNullWhen(false)] out ListingDataWithCostModifiers found)
+    private bool TryGetListing(IReadOnlyCollection<ListingDataWithCostModifiers> collection, string listingId, [NotNullWhen(true)] out ListingDataWithCostModifiers? found)
     {
         foreach(var current in collection)
         {
-            if (current.ID == listingId)
+            if (current.Data.ID == listingId)
             {
                 found = current;
                 return true;
             }
         }
 
-        found = null!;
+        found = null;
         return false;
     }
 }

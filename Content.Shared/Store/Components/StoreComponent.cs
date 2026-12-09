@@ -43,20 +43,20 @@ public sealed partial class StoreComponent : Component
     /// Used to increase the severity of the admin log upon purchase if the purchaser is not a member of one of the listed factions.
     /// </summary>
     [DataField]
-    public HashSet<ProtoId<NpcFactionPrototype>>? ExpectedFaction = new ();
+    public HashSet<ProtoId<NpcFactionPrototype>>? ExpectedFaction;
 
     /// <summary>
     /// The person/mind who "owns" the store/account. Used if you want the listings to be fixed
     /// regardless of who activated it. I.E. role specific items for uplinks.
     /// </summary>
     [DataField]
-    public EntityUid? AccountOwner = null;
+    public EntityUid? AccountOwner;
 
     /// <summary>
     /// Cached list of listings items with modifiers.
     /// </summary>
     [DataField]
-    public HashSet<ListingDataWithCostModifiers> FullListingsCatalog = new();
+    public List<ListingDataWithCostModifiers> FullListingsCatalog = new();
 
     /// <summary>
     /// All available listings from the last time that it was checked.
@@ -67,26 +67,26 @@ public sealed partial class StoreComponent : Component
     /// <summary>
     ///     All current entities bought from this shop. Useful for keeping track of refunds and upgrades.
     /// </summary>
-    [ViewVariables, DataField]
+    [DataField]
     public List<EntityUid> BoughtEntities = new();
 
     /// <summary>
     ///     The total balance spent in this store. Used for refunds.
     /// </summary>
-    [ViewVariables, DataField]
+    [DataField]
     public Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> BalanceSpent = new();
 
     /// <summary>
     ///     Controls if the store allows refunds
     /// </summary>
-    [ViewVariables, DataField]
+    [DataField]
     public bool RefundAllowed;
 
     /// <summary>
     ///     Checks if store can be opened by the account owner only.
     ///     Not meant to be used with uplinks.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite), DataField]
+    [DataField]
     public bool OwnerOnly;
 
     /// <summary>
@@ -102,13 +102,11 @@ public sealed partial class StoreComponent : Component
     [DataField]
     public bool InputValidation = true;
 
-    #region audio
     /// <summary>
     /// The sound played to the buyer when a purchase is succesfully made.
     /// </summary>
     [DataField]
     public SoundSpecifier BuySuccessSound = new SoundPathSpecifier("/Audio/Effects/kaching.ogg");
-    #endregion
 }
 
 /// <summary>
@@ -126,12 +124,4 @@ public readonly record struct StoreRemovedEvent;
 ///     Broadcast when an Entity with the <see cref="StoreRefundComponent"/> is deleted
 /// </summary>
 [ByRefEvent]
-public readonly struct RefundEntityDeletedEvent
-{
-    public EntityUid Uid { get; }
-
-    public RefundEntityDeletedEvent(EntityUid uid)
-    {
-        Uid = uid;
-    }
-}
+public readonly record struct RefundEntityDeletedEvent(EntityUid Uid);

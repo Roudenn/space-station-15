@@ -14,8 +14,8 @@ namespace Content.Shared.Store;
 ///     without having to modify the prototypes.
 /// </summary>
 [Serializable, NetSerializable]
-[Virtual, DataDefinition]
-public partial class ListingData : IEquatable<ListingData>
+[DataDefinition]
+public partial struct ListingData : IEquatable<ListingData>, IRobustCloneable<ListingData>
 {
     public ListingData()
     {
@@ -95,8 +95,7 @@ public partial class ListingData : IEquatable<ListingData>
         ApplyToMob = applyToMob;
     }
 
-    [ViewVariables]
-    [IdDataField]
+    [DataField]
     public string ID { get; private set; } = default!;
 
     /// <summary>
@@ -230,36 +229,65 @@ public partial class ListingData : IEquatable<ListingData>
             return false;
 
         //simple conditions
-        if (Priority != listing.Priority ||
-            Name != listing.Name ||
-            Description != listing.Description ||
-            ProductEntity != listing.ProductEntity ||
-            ProductComponents != listing.ProductComponents ||
-            ProductAction != listing.ProductAction ||
-            ProductEvent?.GetType() != listing.ProductEvent?.GetType() ||
-            RestockTime != listing.RestockTime ||
-            DisableRefund != listing.DisableRefund ||
-            ApplyToMob != listing.ApplyToMob)
+        if (Priority != listing.Value.Priority ||
+            Name != listing.Value.Name ||
+            Description != listing.Value.Description ||
+            ProductEntity != listing.Value.ProductEntity ||
+            ProductComponents != listing.Value.ProductComponents ||
+            ProductAction != listing.Value.ProductAction ||
+            ProductEvent?.GetType() != listing.Value.ProductEvent?.GetType() ||
+            RestockTime != listing.Value.RestockTime ||
+            DisableRefund != listing.Value.DisableRefund ||
+            ApplyToMob != listing.Value.ApplyToMob)
             return false;
 
-        if (Icon != null && !Icon.Equals(listing.Icon))
+        if (Icon != null && !Icon.Equals(listing.Value.Icon))
             return false;
 
         // more complicated conditions that eat perf. these don't really matter
         // as much because you will very rarely have to check these.
-        if (!Categories.OrderBy(x => x).SequenceEqual(listing.Categories.OrderBy(x => x)))
+        if (!Categories.OrderBy(x => x).SequenceEqual(listing.Value.Categories.OrderBy(x => x)))
             return false;
 
-        if (!OriginalCost.OrderBy(x => x).SequenceEqual(listing.OriginalCost.OrderBy(x => x)))
+        if (!OriginalCost.OrderBy(x => x).SequenceEqual(listing.Value.OriginalCost.OrderBy(x => x)))
             return false;
 
-        if ((Conditions != null && listing.Conditions != null) &&
-            !Conditions.OrderBy(x => x).SequenceEqual(listing.Conditions.OrderBy(x => x)))
+        if ((Conditions != null && listing.Value.Conditions != null) &&
+            !Conditions.OrderBy(x => x).SequenceEqual(listing.Value.Conditions.OrderBy(x => x)))
             return false;
 
         return true;
     }
 
+    public bool Equals(ListingData other)
+    {
+        return Equals((ListingData?) other);
+    }
+
+    public ListingData Clone()
+    {
+        return new ListingData(Name,
+            DiscountCategory,
+            Description,
+            Conditions,
+            Icon,
+            Priority,
+            ProductEntity,
+            ProductEntity,
+            ProductAction,
+            ProductUpgradeId,
+            ProductActionEntity,
+            ProductEntity,
+            RaiseProductEventOnUser,
+            PurchaseAmount,
+            ID,
+            Categories,
+            OriginalCost,
+            RestockTime,
+            DiscountDownTo,
+            DisableRefund,
+            ApplyToMob);
+    }
 }
 
 /// <summary>
@@ -267,14 +295,20 @@ public partial class ListingData : IEquatable<ListingData>
 /// </summary>
 [Prototype]
 [DataDefinition]
-public sealed partial class ListingPrototype : ListingData, IPrototype
+public sealed partial class ListingPrototype : IPrototype
 {
+    [IdDataField]
+    public string ID { get; private set; }
+
+    [IncludeDataField]
+    public ListingData Data;
+
     /// <summary> Setter/getter for item cost from prototype. </summary>
     [DataField]
     public IReadOnlyDictionary<ProtoId<CurrencyPrototype>, FixedPoint2> Cost
     {
-        get => OriginalCost;
-        set => OriginalCost = value;
+        get => Data.OriginalCost;
+        set => Data.OriginalCost = value;
     }
 }
 
@@ -287,8 +321,11 @@ public sealed partial class ListingPrototype : ListingData, IPrototype
 /// should not (are not expected) be happening on client.
 /// </remarks>
 [Serializable, NetSerializable, DataDefinition]
-public sealed partial class ListingDataWithCostModifiers : ListingData
+public partial struct ListingDataWithCostModifiers : IEquatable<ListingDataWithCostModifiers>
 {
+    [IncludeDataField]
+    public ListingData Data;
+
     private IReadOnlyDictionary<ProtoId<CurrencyPrototype>, FixedPoint2>? _costModified;
 
     /// <summary>
@@ -307,7 +344,8 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
 
     /// <inheritdoc />
     public ListingDataWithCostModifiers(ListingData listingData)
-        : base(
+    {
+        Data = new ListingData(
             listingData.Name,
             listingData.DiscountCategory,
             listingData.Description,
@@ -329,8 +367,7 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
             listingData.DiscountDownTo,
             listingData.DisableRefund,
             listingData.ApplyToMob
-        )
-    {
+        );
     }
 
     /// <summary> Marker, if cost of listing item have any modifiers. </summary>
@@ -342,7 +379,7 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
         get
         {
             return _costModified ??= CostModifiersBySourceId.Count == 0
-                ? new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>(OriginalCost)
+                ? new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>(Data.OriginalCost)
                 : ApplyAllModifiers();
         }
     }
@@ -405,7 +442,7 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
         var relativeModifiedPercent = new Dictionary<ProtoId<CurrencyPrototype>, float>();
         foreach (var (currency, discountAmount) in modifiersSummaryAbsoluteValues)
         {
-            if (OriginalCost.TryGetValue(currency, out var originalAmount))
+            if (Data.OriginalCost.TryGetValue(currency, out var originalAmount))
             {
                 var discountPercent = (float)discountAmount.Value / originalAmount.Value;
                 relativeModifiedPercent.Add(currency, discountPercent);
@@ -418,7 +455,7 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
 
     private Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> ApplyAllModifiers()
     {
-        var dictionary = new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>(OriginalCost);
+        var dictionary = new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>(Data.OriginalCost);
         foreach (var (_, modifier) in CostModifiersBySourceId)
         {
             ApplyModifier(dictionary, modifier);
@@ -445,6 +482,11 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
                 applyTo[currency] = modifiedAmount;
             }
         }
+    }
+
+    public bool Equals(ListingDataWithCostModifiers other)
+    {
+        return Data.Equals(other.Data);
     }
 }
 
