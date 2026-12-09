@@ -43,9 +43,9 @@ public abstract partial class SharedStoreSystem
     /// Gets all listings from a prototype.
     /// </summary>
     /// <returns>All the listings</returns>
-    public HashSet<ListingDataWithCostModifiers> GetAllListings()
+    public List<ListingDataWithCostModifiers> GetAllListings()
     {
-        var clones = new HashSet<ListingDataWithCostModifiers>();
+        var clones = new List<ListingDataWithCostModifiers>(ProtoMan.Count<ListingPrototype>());
         foreach (var prototype in ProtoMan.EnumeratePrototypes<ListingPrototype>())
         {
             clones.Add(new ListingDataWithCostModifiers(prototype.Data));
@@ -60,15 +60,9 @@ public abstract partial class SharedStoreSystem
     /// <param name="component">The store to add the listing to</param>
     /// <param name="listingId">The id of the listing</param>
     /// <returns>Whether or not the listing was added successfully</returns>
-    public bool TryAddListing(StoreComponent component, string listingId)
+    public void AddListing(StoreComponent component, ProtoId<ListingPrototype> listingId)
     {
-        if (!ProtoMan.TryIndex<ListingPrototype>(listingId, out var proto))
-        {
-            Log.Error("Attempted to add invalid listing.");
-            return false;
-        }
-
-        return TryAddListing(component, proto);
+        AddListing(component, ProtoMan.Index(listingId));
     }
 
     /// <summary>
@@ -77,9 +71,9 @@ public abstract partial class SharedStoreSystem
     /// <param name="component">The store to add the listing to</param>
     /// <param name="listing">The listing</param>
     /// <returns>Whether or not the listing was add successfully</returns>
-    public bool TryAddListing(StoreComponent component, ListingPrototype listing)
+    public void AddListing(StoreComponent component, ListingPrototype listing)
     {
-        return component.FullListingsCatalog.Add(new ListingDataWithCostModifiers(listing.Data));
+        component.FullListingsCatalog.Add(new ListingDataWithCostModifiers(listing.Data));
     }
 
     /// <summary>

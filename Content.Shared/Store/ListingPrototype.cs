@@ -87,7 +87,7 @@ public partial struct ListingData : IEquatable<ListingData>, IRobustCloneable<Li
         RaiseProductEventOnUser = raiseProductEventOnUser;
         PurchaseAmount = purchaseAmount;
         ID = id;
-        Categories = categories.ToHashSet();
+        Categories = [.. categories];
         OriginalCost = originalCost;
         RestockTime = restockTime;
         DiscountDownTo = new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>(dataDiscountDownTo);
@@ -264,6 +264,8 @@ public partial struct ListingData : IEquatable<ListingData>, IRobustCloneable<Li
         return Equals((ListingData?) other);
     }
 
+    // TODO ideally cloning the whole listing during serialization should not happen as it's too slow,
+    // but it requires nested delta states which aren't in RT yet. Yeah.
     public ListingData Clone()
     {
         return new ListingData(Name,
