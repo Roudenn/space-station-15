@@ -152,7 +152,7 @@ public sealed partial class UplinkSystem : EntitySystem
             Store: store,
             UseDiscounts: giveDiscounts,
             Listings: _store.GetAvailableListings(mind, store, storeComp)
-                .ToArray());
+                .ToList());
         RaiseLocalEvent(ref uplinkInitializedEvent);
     }
 

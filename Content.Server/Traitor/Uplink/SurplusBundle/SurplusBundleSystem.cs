@@ -75,7 +75,7 @@ public sealed partial class SurplusBundleSystem : EntitySystem
             // Select random listing and add into crate
             var randomIndex = _random.Next(index, listings.Count);
             var randomItem = listings[randomIndex];
-            ret.Add(randomItem);
+            ret.Add(randomItem.Data);
             totalCost += randomItem.Cost.Values.Sum();
         }
 
