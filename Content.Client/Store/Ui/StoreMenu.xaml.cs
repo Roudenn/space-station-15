@@ -81,7 +81,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     public void UpdateListing()
     {
-        var sorted = _cachedListings.OrderBy(l => l.Priority)
+        var sorted = _cachedListings.OrderBy(l => l.Data.Priority)
                                     .ThenBy(l => l.Cost.Values.Sum());
 
         // should probably chunk these out instead. to-do if this clogs the internet tubes.
@@ -120,12 +120,13 @@ public sealed partial class StoreMenu : DefaultWindow
         OnRefundAttempt?.Invoke(args);
     }
 
-    private void AddListingGui(ListingDataWithCostModifiers listing)
+    private void AddListingGui(ListingDataWithCostModifiers listingMods)
     {
+        var listing = listingMods.Data;
         if (!listing.Categories.Contains(CurrentCategory))
             return;
 
-        var hasBalance = listing.CanBuyWith(Balance);
+        var hasBalance = listingMods.CanBuyWith(Balance);
 
         var spriteSys = _entityManager.EntitySysManager.GetEntitySystem<SpriteSystem>();
 
@@ -145,12 +146,12 @@ public sealed partial class StoreMenu : DefaultWindow
                 texture = actionSprite.Icon?.GetFrame(RsiDirection.South, 0);
         }
 
-        var listingInStock = GetListingPriceString(listing);
-        var discount = GetDiscountString(listing);
+        var listingInStock = GetListingPriceString(listingMods);
+        var discount = GetDiscountString(listingMods);
 
-        var newListing = new StoreListingControl(listing, listingInStock, discount, hasBalance, texture);
+        var newListing = new StoreListingControl(listingMods, listingInStock, discount, hasBalance, texture);
         newListing.StoreItemBuyButton.OnButtonDown += args
-            => OnListingButtonPressed?.Invoke(args, listing);
+            => OnListingButtonPressed?.Invoke(args, listingMods);
 
         StoreListingsContainer.AddChild(newListing);
     }
@@ -236,7 +237,7 @@ public sealed partial class StoreMenu : DefaultWindow
         var allCategories = new List<StoreCategoryPrototype>();
         foreach (var listing in listings)
         {
-            foreach (var cat in listing.Categories)
+            foreach (var cat in listing.Data.Categories)
             {
                 var proto = _prototypeManager.Index(cat);
                 if (!allCategories.Contains(proto))

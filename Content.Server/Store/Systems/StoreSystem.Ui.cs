@@ -76,15 +76,15 @@ public sealed partial class StoreSystem
     /// </summary>
     private void OnBuyRequest(EntityUid uid, StoreComponent component, StoreBuyListingMessage msg)
     {
-        var listingMods = component.FullListingsCatalog.FirstOrNull(x => x.Data.ID.Equals(msg.Listing.Id));
+        var index = component.FullListingsCatalog.FindIndex(x => x.Data.ID.Equals(msg.Listing.Id));
 
-        if (listingMods == null) //make sure this listing actually exists
+        if (index == -1) //make sure this listing actually exists
         {
             Log.Debug("listing does not exist");
             return;
         }
 
-        var listing = listingMods.Value.Data;
+        var listing = component.FullListingsCatalog[index].Data;
 
         var buyer = msg.Actor;
 
@@ -103,7 +103,7 @@ public sealed partial class StoreSystem
         }
 
         //check that we have enough money
-        var cost = listingMods.Value.Cost;
+        var cost = component.FullListingsCatalog[index].Cost;
         foreach (var (currency, amount) in cost)
         {
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
@@ -252,11 +252,11 @@ public sealed partial class StoreSystem
 
         var buyFinished = new StoreBuyFinishedEvent
         {
-            PurchasedItem = listingMods.Value,
+            PurchasedItem = component.FullListingsCatalog[index] with { Data = listing },
             StoreUid = uid
         };
         RaiseLocalEvent(ref buyFinished);
-
+        component.FullListingsCatalog[index] = buyFinished.PurchasedItem;
         UpdateUserInterface(buyer, uid, component);
     }
 
