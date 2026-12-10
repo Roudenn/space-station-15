@@ -279,7 +279,7 @@ public partial struct ListingData : IEquatable<ListingData>, IRobustCloneable<Li
             ProductAction,
             ProductUpgradeId,
             ProductActionEntity,
-            ProductEntity,
+            ProductEvent,
             RaiseProductEventOnUser,
             PurchaseAmount,
             ID,
@@ -344,7 +344,6 @@ public partial struct ListingDataWithCostModifiers : IEquatable<ListingDataWithC
     [DataField]
     public bool Locked = false;
 
-    /// <inheritdoc />
     public ListingDataWithCostModifiers(ListingData listingData)
     {
         Data = new ListingData(
@@ -412,10 +411,10 @@ public partial struct ListingDataWithCostModifiers : IEquatable<ListingDataWithC
     {
         foreach (var (currency, amount) in Cost)
         {
-            if (!balance.ContainsKey(currency))
+            if (!balance.TryGetValue(currency, out var value))
                 return false;
 
-            if (balance[currency] < amount)
+            if (value < amount)
                 return false;
         }
 
