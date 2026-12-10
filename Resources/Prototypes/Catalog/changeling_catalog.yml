@@ -174,7 +174,7 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
-  - !type:BuyerChangelingIdentityCountCondition
+  - !type:ChangelingIdentityCountCondition
     requireDevour: true
     count: 1
     lock: true
@@ -208,7 +208,7 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
-  - !type:BuyerChangelingIdentityCountCondition
+  - !type:ChangelingIdentityCountCondition
     requireDevour: true
     count: 3
     lock: true
