@@ -123,6 +123,10 @@ public sealed partial class StoreSystem
             component.BalanceSpent.TryAdd(currency, FixedPoint2.Zero);
 
             component.BalanceSpent[currency] += amount;
+
+            var ev = new StoreCurrencyChangedEvent();
+            ev.Changes.Add(currency, -amount);
+            RaiseLocalEvent(uid, ev);
         }
 
         //apply components
