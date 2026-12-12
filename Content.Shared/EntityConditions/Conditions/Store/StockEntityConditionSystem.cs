@@ -1,6 +1,7 @@
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.EntityConditions.Conditions.Store;
 
@@ -11,6 +12,14 @@ public sealed partial class StockEntityConditionSystem : EntityConditionSystem<S
 {
     protected override void Condition(Entity<StoreComponent> ent, ref EntityConditionEvent<StockCondition> args)
     {
+        if (args.Condition.Id == null)
+        {
+            // This is not a problem for gameplay, however it may lead to mistakes during development.
+            DebugTools.Assert($"{nameof(StockCondition)} failed to assign an {nameof(ListingPrototype)} ID automatically. Specify the listing ID in YAML explicitly.");
+            args.Result = true;
+            return;
+        }
+
         var amount = int.MaxValue;
         foreach (var listing in ent.Comp.FullListingsCatalog)
         {
@@ -29,13 +38,11 @@ public sealed partial class StockEntityConditionSystem : EntityConditionSystem<S
 /// Returns true if a specified listing in the target store
 /// was bought fewer times than the total available purchases.
 /// </summary>
-public sealed partial class StockCondition : EntityConditionBase<StockCondition>
+public sealed partial class StockCondition : EntityConditionBase<StockCondition>, IListingCondition
 {
-    /// <summary>
-    /// ID of the listing to check.
-    /// </summary>
-    [DataField(required: true)]
-    public ProtoId<ListingPrototype> Id;
+    /// <inheritdoc/>
+    [DataField]
+    public ProtoId<ListingPrototype>? Id { get; set; }
 
     /// <summary>
     /// The amount of times this listing can be purchased.
@@ -45,7 +52,9 @@ public sealed partial class StockCondition : EntityConditionBase<StockCondition>
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
-        return Loc.GetString("entity-condition-guidebook-stock-condition",
+        return Id == null
+            ? string.Empty
+            : Loc.GetString("entity-condition-guidebook-stock-condition",
             ("name", prototype.Index(Id).Name ?? Id),
             ("stock", Stock));
     }

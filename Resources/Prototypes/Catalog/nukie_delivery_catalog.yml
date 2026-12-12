@@ -15,6 +15,7 @@
   - NukieDelivery
   restockTime: 1200
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1

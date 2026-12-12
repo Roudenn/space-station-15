@@ -119,7 +119,7 @@ public abstract partial class SharedStoreSystem
             var locked = false;
 
             if (listing.Conditions != null
-                && !CheckListing(buyer, storeEntity, listing.Conditions.Value, out locked))
+                && !CheckListing(buyer, storeEntity, listing.ID, listing.Conditions, out locked))
                 continue;
 
             listing.Locked = locked;
@@ -132,19 +132,28 @@ public abstract partial class SharedStoreSystem
     /// </summary>
     /// <param name="buyer">The user to check the listings against.</param>
     /// <param name="store">The store that owns the listings.</param>
+    /// <param name="listingId">ID of the target listing.</param>
     /// <param name="conditions">Conditions that will be checked.</param>
     /// <param name="locked">
     /// If true, the listing shouldn't be available for sale,
     /// but can be seen by the user if the method returns true.
     /// </param>
     /// <returns>True if the listing can be seen in the store.</returns>
-    public bool CheckListing(EntityUid buyer, EntityUid store, ListingConditions conditions, out bool locked)
+    public bool CheckListing(
+        EntityUid buyer,
+        EntityUid store,
+        ProtoId<ListingPrototype> listingId,
+        ListingConditionEntry[] conditions,
+        out bool locked)
     {
         locked = false;
         var failed = false;
 
-        foreach (var condition in conditions.Conditions)
+        foreach (var condition in conditions)
         {
+            if (condition.Check is IListingCondition { Id: null } listingCondition)
+                listingCondition.Id = listingId;
+
             var target = condition.Target switch
             {
                 ListingConditionTarget.Buyer => buyer,

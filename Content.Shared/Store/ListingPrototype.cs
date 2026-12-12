@@ -53,7 +53,7 @@ public partial class ListingData : IEquatable<ListingData>
         string? name,
         ProtoId<DiscountCategoryPrototype>? discountCategory,
         string? description,
-        ListingConditions? conditions,
+        ListingConditionEntry[]? conditions,
         SpriteSpecifier? icon,
         int priority,
         EntProtoId? productEntity,
@@ -76,7 +76,7 @@ public partial class ListingData : IEquatable<ListingData>
         Name = name;
         DiscountCategory = discountCategory;
         Description = description;
-        Conditions = conditions?.Clone();
+        Conditions = conditions?.ToArray();
         Icon = icon;
         Priority = priority;
         ProductEntity = productEntity;
@@ -137,7 +137,7 @@ public partial class ListingData : IEquatable<ListingData>
     /// </summary>
     [NonSerialized]
     [DataField(serverOnly: true)]
-    public ListingConditions? Conditions;
+    public ListingConditionEntry[]? Conditions;
 
     /// <summary>
     /// The icon for the listing. If null, uses the icon for the entity or action.
@@ -255,7 +255,7 @@ public partial class ListingData : IEquatable<ListingData>
             return false;
 
         if (Conditions != null && listing.Conditions != null &&
-            Conditions.Value.Equals(listing.Conditions.Value))
+            Conditions.SequenceEqual(listing.Conditions))
             return false;
 
         return true;
@@ -475,46 +475,6 @@ public sealed partial class DiscountCategoryPrototype : IPrototype
 }
 
 /// <summary>
-/// A wrapper for
-/// </summary>
-[DataDefinition]
-public readonly partial struct ListingConditions : IRobustCloneable<ListingConditions>, IEquatable<ListingConditions>
-{
-    [IncludeDataField]
-    public readonly ListingConditionEntry[] Conditions;
-
-    public ListingConditions()
-    {
-        Conditions = [];
-    }
-
-    public ListingConditions(ListingConditionEntry[] conditions)
-    {
-        Conditions = conditions;
-    }
-
-    public ListingConditions Clone()
-    {
-        return new ListingConditions(Conditions.ToArray());
-    }
-
-    public bool Equals(ListingConditions other)
-    {
-        return Conditions.SequenceEqual(other.Conditions);
-    }
-
-    public override bool Equals(object? obj)
-    {
-        return obj is ListingConditions other && Equals(other);
-    }
-
-    public override int GetHashCode()
-    {
-        return Conditions.GetHashCode();
-    }
-}
-
-/// <summary>
 /// An entry of the <see cref="ListingConditions"/> checks.
 /// </summary>
 [DataDefinition]
@@ -523,13 +483,13 @@ public readonly partial record struct ListingConditionEntry
     /// <summary>
     /// The condition to check on the target entity.
     /// </summary>
-    [IncludeDataField]
+    [DataField(required: true)]
     public readonly EntityCondition Check;
 
     /// <summary>
     /// A target to run the check on.
     /// </summary>
-    [DataField(required: true)] // Marked as required for clarity
+    [DataField(required: true)] // Marked as required for prototype clarity
     public readonly ListingConditionTarget Target;
 
     /// <summary>
@@ -545,4 +505,19 @@ public enum ListingConditionTarget : byte
     Buyer,
     Mind,
     Store,
+}
+
+/// <summary>
+/// An <see cref="EntityCondition"/> that checks over a specific listing prototype.
+/// Set automatically during <see cref="StoreComponent"/> condition checking if null.
+/// </summary>
+/// <remarks>
+/// This exists just to reduce YAML boilerplate at a very small runtime performance cost.
+/// </remarks>
+public interface IListingCondition
+{
+    /// <summary>
+    /// ID of the listing to check.
+    /// </summary>
+    ProtoId<ListingPrototype>? Id { get; set; }
 }

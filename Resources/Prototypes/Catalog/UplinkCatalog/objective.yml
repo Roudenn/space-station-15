@@ -17,7 +17,7 @@
       whitelist:
         components:
         - HijackTradeStationCondition
-    target: Buyer
+    target: Mind
   - check:
       !type:WhitelistCondition
       blacklist:
@@ -38,13 +38,15 @@
   categories:
   - UplinkObjective
   conditions:
-  - !type:ObjectiveCondition
+  - check:
+      !type:ObjectiveCondition
+      whitelist:
+        components:
+        - SupercriticalAnomaliesCondition
+    target: Mind
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    whitelist:
-      components:
-      - SupercriticalAnomaliesCondition
-  - !type:WhitelistCondition
-    target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle

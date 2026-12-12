@@ -10,10 +10,11 @@
   categories:
   - ChangelingStoreCombat
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
+    productAction: ActionRetractableItemArmblade
     target: Store
-    stock: 1
-  productAction: ActionRetractableItemArmblade
 
 - type: listing
   id: ChangelingFleshClothing
@@ -25,9 +26,10 @@
   categories:
   - ChangelingStoreStealth
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productComponents: ChangelingFleshClothingAbilityStoreDummy
 
 - type: listing
@@ -41,9 +43,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingVoiceMimic
 
 - type: listing
@@ -57,9 +60,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingBiodegrade
 
 - type: listing
@@ -72,9 +76,10 @@
   categories:
   - ChangelingStoreStealth
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingDna
 
 - type: listing
@@ -88,9 +93,10 @@
   categories:
   - ChangelingStoreCombat
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingBlind
 
 - type: listing
@@ -104,9 +110,10 @@
   categories:
   - ChangelingStoreCombat
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingCryogenic
 
 - type: listing
@@ -120,9 +127,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingLead
 
 - type: listing
@@ -136,9 +144,10 @@
   categories:
   - ChangelingStoreStealth
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingMute
 
 - type: listing
@@ -152,9 +161,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingArmblade
 
 - type: listing
@@ -168,9 +178,10 @@
   categories:
   - ChangelingStoreCombat
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingStingHemotoxin
 
 - type: listing
@@ -183,12 +194,14 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
-  - !type:ChangelingIdentityCountCondition
-    requireDevour: true
-    count: 1
+  - check:
+      !type:ChangelingIdentityCountCondition
+      requireDevour: true
+      count: 1
     target: Buyer
     lock: true
   productAction: ActionChangelingLastResort
@@ -204,9 +217,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productComponents: ChangelingNightVisionDummy
 
 - type: listing
@@ -220,12 +234,14 @@
   categories:
   - ChangelingStoreCombat
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
-  - !type:ChangelingIdentityCountCondition
-    requireDevour: true
-    count: 3
+  - check:
+      !type:ChangelingIdentityCountCondition
+      requireDevour: true
+      count: 3
     target: Buyer
     lock: true
   productEvent: !type:ChangelingUnlockHorrorEvent
@@ -241,9 +257,10 @@
   categories:
   - ChangelingStoreStealth
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productComponents: ChangelingFakeMindshieldDummy
 
 - type: listing
@@ -256,9 +273,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingFleshtomb
 
 - type: listing
@@ -271,9 +289,10 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingRapidRecovery
 
 - type: listing
@@ -286,9 +305,10 @@
   categories:
   - ChangelingStoreStealth
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productAction: ActionChangelingAdaptiveCamouflage
 
 - type: listing
@@ -302,7 +322,8 @@
   categories:
   - ChangelingStoreUtility
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
   productComponents: ChangelingHealthSenseDummy

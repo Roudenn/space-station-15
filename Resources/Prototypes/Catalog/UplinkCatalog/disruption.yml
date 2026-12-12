@@ -78,11 +78,12 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    blacklist:
-      tags:
-      - NukeOpsUplink
 
 - type: listing
   id: UplinkSyndicateMartyrModule
@@ -173,11 +174,12 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    blacklist:
-      tags:
-      - NukeOpsUplink
 
 - type: listing
   id: UplinkAntimovCircuitBoard
@@ -192,11 +194,12 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      whitelist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    whitelist:
-      tags:
-      - NukeOpsUplink
 
 - type: listing
   id: UplinkSurplusBundle
@@ -208,16 +211,18 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    blacklist:
-      tags:
-      - NukeOpsUplink
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkStarterKit
@@ -229,16 +234,18 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      whitelist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    whitelist:
-      tags:
-      - NukeOpsUplink
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkSingarityBeacon
@@ -253,16 +260,18 @@
   categories:
     - UplinkDisruption
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      whitelist:
+        tags:
+        - NukeOpsUplink
     target: Store
-    whitelist:
-      tags:
-      - NukeOpsUplink
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkCameraBug

@@ -48,9 +48,10 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkCatEars
@@ -62,11 +63,12 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkOutlawHat
@@ -76,9 +78,10 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkOutlawGlasses
@@ -128,9 +131,10 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkOperativeSkirt
@@ -140,9 +144,10 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkBalloon
@@ -154,11 +159,12 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:WhitelistCondition
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
     target: Buyer
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkScarfSyndieRed
@@ -168,9 +174,10 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkScarfSyndieGreen
@@ -180,9 +187,10 @@
   categories:
     - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: UplinkSyndicateBusinessCard
@@ -192,9 +200,10 @@
   categories:
     - UplinkPointless
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 3
     target: Store
-    stock: 3
 
 - type: listing
   id: UplinkDecoyKit

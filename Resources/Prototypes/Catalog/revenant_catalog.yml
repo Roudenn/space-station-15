@@ -8,9 +8,10 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 - type: listing
   id: RevenantOverloadLights
@@ -22,9 +23,10 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1
 
 #- type: listing
 #  id: RevenantBlight
@@ -36,9 +38,10 @@
 #  categories:
 #  - RevenantAbilities
 #  conditions:
-#  - !type:StockCondition
-    target: Store
-#    stock: 1
+#  - check:
+#      !type:StockCondition
+#      stock: 1
+#    target: Store
 
 - type: listing
   id: RevenantMalfunction
@@ -50,6 +53,7 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:StockCondition
+  - check:
+      !type:StockCondition
+      stock: 1
     target: Store
-    stock: 1

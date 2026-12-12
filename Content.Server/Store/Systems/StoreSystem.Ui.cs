@@ -95,7 +95,7 @@ public sealed partial class StoreSystem
         {
             TryComp<MindComponent>(component.AccountOwner, out var mindComp);
 
-            if (!CheckListing(mindComp?.OwnedEntity ?? buyer, uid, listing.Conditions.Value, out _))
+            if (!CheckListing(mindComp?.OwnedEntity ?? buyer, uid, listing.ID, listing.Conditions, out _))
                 return;
         }
 
