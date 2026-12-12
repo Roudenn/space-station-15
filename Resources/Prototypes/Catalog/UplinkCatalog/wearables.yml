@@ -136,7 +136,8 @@
   categories:
   - UplinkWearables
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -152,7 +153,8 @@
   categories:
   - UplinkWearables
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -168,7 +170,8 @@
   categories:
   - UplinkWearables
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -183,7 +186,8 @@
   categories:
     - UplinkWearables
   conditions:
-    - !type:StoreWhitelistCondition
+    - !type:WhitelistCondition
+    target: Store
       whitelist:
         tags:
           - NukeOpsUplink

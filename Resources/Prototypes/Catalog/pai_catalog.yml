@@ -14,7 +14,8 @@
   categories:
   - PAIAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -28,7 +29,8 @@
   categories:
   - PAIAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -42,5 +44,6 @@
   categories:
   - PAIAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1

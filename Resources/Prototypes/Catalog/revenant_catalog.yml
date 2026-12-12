@@ -8,7 +8,8 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -21,7 +22,8 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 #- type: listing
@@ -34,7 +36,8 @@
 #  categories:
 #  - RevenantAbilities
 #  conditions:
-#  - !type:ListingLimitedStockCondition
+#  - !type:StockCondition
+    target: Store
 #    stock: 1
 
 - type: listing
@@ -47,5 +50,6 @@
   categories:
   - RevenantAbilities
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1

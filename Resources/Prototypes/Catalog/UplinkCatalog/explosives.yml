@@ -13,7 +13,8 @@
   categories:
   - UplinkExplosives
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -54,7 +55,8 @@
   categories:
     - UplinkExplosives
   conditions:
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -85,7 +87,8 @@
   categories:
   - UplinkExplosives
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -141,7 +144,8 @@
     - UplinkExplosives
   restockTime: 1800
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
@@ -156,7 +160,8 @@
   categories:
     - UplinkExplosives
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink

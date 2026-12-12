@@ -10,7 +10,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -23,7 +24,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -36,7 +38,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -49,7 +52,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -62,7 +66,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -75,7 +80,8 @@
   categories:
   - SpellbookOffensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
   disableRefund: true
 
@@ -90,7 +96,8 @@
   categories:
   - SpellbookDefensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -103,7 +110,8 @@
   categories:
   - SpellbookDefensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -116,7 +124,8 @@
   categories:
   - SpellbookDefensive
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 # Utility
@@ -130,7 +139,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -143,7 +153,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 # Taking an Eldritch spell, good proof of concept and a way to celebrate everything magic.
@@ -157,7 +168,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -170,7 +182,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -183,7 +196,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -197,7 +211,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -210,7 +225,8 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 # Equipment
@@ -224,7 +240,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -237,7 +254,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -250,7 +268,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -263,7 +282,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -276,7 +296,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -289,7 +310,8 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 # Event
@@ -303,7 +325,8 @@
   categories:
   - SpellbookEvents
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -316,7 +339,8 @@
   categories:
   - SpellbookEvents
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
   disableRefund: true
 
@@ -330,7 +354,8 @@
   categories:
   - SpellbookEvents
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
   disableRefund: true
 
@@ -349,10 +374,12 @@
   - SpellbookOffensive
   conditions:
   - !type:BuyBeforeCondition
+    target: Store
     whitelist:
-      - SpellbookFireball
+    - SpellbookFireball
   # manual for now
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 2
 
 - type: listing
@@ -369,9 +396,11 @@
   - SpellbookUtility
   conditions:
   - !type:BuyBeforeCondition
+    target: Store
     whitelist:
     - SpellbookJaunt
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 2
 
 - type: listing
@@ -384,5 +413,6 @@
   categories:
   - SpellbookUtility
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1

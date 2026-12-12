@@ -53,11 +53,13 @@
   categories:
   - UplinkChemicals
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -150,11 +152,13 @@
   categories:
   - UplinkChemicals
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-          - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle

@@ -48,7 +48,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -61,7 +62,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -74,7 +76,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -125,7 +128,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -136,7 +140,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -149,7 +154,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -162,7 +168,8 @@
   categories:
   - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -173,7 +180,8 @@
   categories:
     - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1
 
 - type: listing
@@ -184,7 +192,8 @@
   categories:
     - UplinkPointless
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 3
 
 - type: listing

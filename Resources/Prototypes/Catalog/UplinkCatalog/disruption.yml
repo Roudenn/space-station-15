@@ -78,7 +78,8 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
@@ -172,10 +173,11 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:StoreWhitelistCondition
-     blacklist:
-       tags:
-       - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    blacklist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkAntimovCircuitBoard
@@ -190,7 +192,8 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
@@ -205,11 +208,13 @@
   categories:
   - UplinkDisruption
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -224,14 +229,16 @@
   categories:
   - UplinkDisruption
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-        - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-        - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle
 
 - type: listing
   id: UplinkSingarityBeacon
@@ -246,11 +253,13 @@
   categories:
     - UplinkDisruption
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle

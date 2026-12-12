@@ -20,7 +20,7 @@ public sealed partial class BuyBeforeConditionSystem : EntityConditionSystem<Sto
             {
                 foreach (var listing in allListings)
                 {
-                    if (listing.Data.ID == blacklistListing.Id && listing.Data.PurchaseAmount > 0)
+                    if (listing.ID == blacklistListing.Id && listing.PurchaseAmount > 0)
                         return;
                 }
             }
@@ -32,9 +32,9 @@ public sealed partial class BuyBeforeConditionSystem : EntityConditionSystem<Sto
             {
                 foreach (var listing in allListings)
                 {
-                    if (listing.Data.ID == requiredListing.Id)
+                    if (listing.ID == requiredListing.Id)
                     {
-                        purchasesFound = listing.Data.PurchaseAmount > 0;
+                        purchasesFound = listing.PurchaseAmount > 0;
                         break;
                     }
                 }
@@ -61,4 +61,9 @@ public sealed partial class BuyBeforeCondition : EntityConditionBase<BuyBeforeCo
     /// </summary>
     [DataField]
     public HashSet<ProtoId<ListingPrototype>>? Blacklist;
+
+    public override string EntityConditionGuidebookText(IPrototypeManager prototype)
+    {
+        return ""; // TODO
+    }
 }

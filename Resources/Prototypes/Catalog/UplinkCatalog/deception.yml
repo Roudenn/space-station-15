@@ -131,7 +131,8 @@
   - UplinkDeception
   restockTime: 1800
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
@@ -149,7 +150,8 @@
   categories:
   - UplinkDeception
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink

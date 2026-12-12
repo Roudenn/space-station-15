@@ -101,14 +101,16 @@
   categories:
   - UplinkAmmo
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-          - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle
 
 # for the clake:
 - type: listing

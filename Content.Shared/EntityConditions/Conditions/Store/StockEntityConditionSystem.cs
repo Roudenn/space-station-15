@@ -5,19 +5,19 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.EntityConditions.Conditions.Store;
 
 /// <summary>
-/// Handles <see cref="OutOfStockCondition"/>.
+/// Handles <see cref="StockCondition"/>.
 /// </summary>
-public sealed partial class OutOfStockEntityConditionSystem : EntityConditionSystem<StoreComponent, OutOfStockCondition>
+public sealed partial class StockEntityConditionSystem : EntityConditionSystem<StoreComponent, StockCondition>
 {
-    protected override void Condition(Entity<StoreComponent> ent, ref EntityConditionEvent<OutOfStockCondition> args)
+    protected override void Condition(Entity<StoreComponent> ent, ref EntityConditionEvent<StockCondition> args)
     {
         var amount = int.MaxValue;
         foreach (var listing in ent.Comp.FullListingsCatalog)
         {
-            if (listing.Data.ID != args.Condition.Id)
+            if (listing.ID != args.Condition.Id)
                 continue;
 
-            amount = listing.Data.PurchaseAmount;
+            amount = listing.PurchaseAmount;
             break;
         }
 
@@ -26,9 +26,10 @@ public sealed partial class OutOfStockEntityConditionSystem : EntityConditionSys
 }
 
 /// <summary>
-/// Returns true if a specified listing in the target store ran out of available purchases.
+/// Returns true if a specified listing in the target store
+/// was bought fewer times than the total available purchases.
 /// </summary>
-public sealed partial class OutOfStockCondition : EntityConditionBase<OutOfStockCondition>
+public sealed partial class StockCondition : EntityConditionBase<StockCondition>
 {
     /// <summary>
     /// ID of the listing to check.
@@ -45,7 +46,7 @@ public sealed partial class OutOfStockCondition : EntityConditionBase<OutOfStock
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
         return Loc.GetString("entity-condition-guidebook-stock-condition",
-            ("name", prototype.Index(Id).Data.Name ?? Id),
+            ("name", prototype.Index(Id).Name ?? Id),
             ("stock", Stock));
     }
 }

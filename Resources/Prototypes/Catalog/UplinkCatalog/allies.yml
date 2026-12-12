@@ -14,7 +14,8 @@
   categories:
   - UplinkAllies
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
@@ -33,11 +34,13 @@
   categories:
   - UplinkAllies
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
         - NukeOpsUplink
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 2
 
 - type: listing
@@ -51,10 +54,11 @@
   categories:
   - UplinkAllies
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+        - NukeOpsUplink
 
 - type: listing
   id: UplinkReinforcementRadioSyndicateCyborgAssault
@@ -67,10 +71,11 @@
   categories:
     - UplinkAllies
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkReinforcementRadioSyndicateAncestor
@@ -86,11 +91,13 @@
   categories:
   - UplinkAllies
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
         - NukeOpsUplink
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 3
 
 - type: listing
@@ -107,10 +114,11 @@
   categories:
   - UplinkAllies
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkCarpDehydrated
@@ -122,7 +130,8 @@
   categories:
   - UplinkAllies
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     blacklist:
       tags:
       - NukeOpsUplink
@@ -152,5 +161,6 @@
   categories:
     - UplinkAllies
   conditions:
-  - !type:ListingLimitedStockCondition
+  - !type:StockCondition
+    target: Store
     stock: 1

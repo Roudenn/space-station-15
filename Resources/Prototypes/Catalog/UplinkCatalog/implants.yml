@@ -14,10 +14,11 @@
   categories:
     - UplinkImplants
   conditions:
-    - !type:StoreWhitelistCondition
-      blacklist:
-        tags:
-          - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    blacklist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkFreedomImplanter
@@ -100,11 +101,13 @@
   categories:
   - UplinkImplants
   conditions:
-  - !type:StoreWhitelistCondition
+  - !type:WhitelistCondition
+    target: Store
     whitelist:
       tags:
       - NukeOpsUplink
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -120,14 +123,16 @@
   categories:
     - UplinkImplants
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-          - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle
 
 - type: listing
   id: UplinkDeathAcidifierImplanter
@@ -140,10 +145,11 @@
   categories:
     - UplinkImplants
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkUplinkImplanter # uplink uplink real
@@ -156,14 +162,16 @@
   categories:
   - UplinkImplants
   conditions:
-    - !type:StoreWhitelistCondition
-      blacklist:
-        tags:
-          - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-          - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    blacklist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle
 
 - type: listing
   id: UplinkDeathRattle
@@ -175,14 +183,16 @@
   categories:
   - UplinkImplants
   conditions:
-    - !type:StoreWhitelistCondition
-      whitelist:
-        tags:
-          - NukeOpsUplink
-    - !type:BuyerWhitelistCondition
-      blacklist:
-        components:
-          - SurplusBundle
+  - !type:WhitelistCondition
+    target: Store
+    whitelist:
+      tags:
+      - NukeOpsUplink
+  - !type:WhitelistCondition
+    target: Buyer
+    blacklist:
+      components:
+      - SurplusBundle
 
 - type: listing
   id: UplinkFakeMindshield

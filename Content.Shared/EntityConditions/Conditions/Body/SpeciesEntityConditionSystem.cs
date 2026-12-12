@@ -42,6 +42,6 @@ public sealed partial class SpeciesCondition : EntityConditionBase<SpeciesCondit
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
-
+        return ""; // TODO
     }
 }

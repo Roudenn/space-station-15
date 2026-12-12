@@ -8,6 +8,7 @@ using Content.Shared.Actions;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mind;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
@@ -92,10 +93,9 @@ public sealed partial class StoreSystem
         //condition checking because why not
         if (listing.Conditions != null)
         {
-            var args = new ListingConditionArgs(component.AccountOwner ?? GetBuyerMind(buyer), uid, listing, EntityManager);
-            var conditionsMet = listing.Conditions.All(condition => condition.Condition(args));
+            TryComp<MindComponent>(component.AccountOwner, out var mindComp);
 
-            if (!conditionsMet)
+            if (!CheckListing(mindComp?.OwnedEntity ?? buyer, uid, listing.Conditions.Value, out _))
                 return;
         }
 

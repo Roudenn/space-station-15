@@ -8,16 +8,22 @@
   categories:
     - UplinkObjective
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerObjectiveWhitelistCondition
-    whitelist:
-      components:
-      - HijackTradeStationCondition
-  - !type:BuyerWhitelistCondition
-    blacklist:
-      components:
-      - SurplusBundle
+  - check:
+      !type:StockCondition
+      stock: 1
+    target: Store
+  - check:
+      !type:ObjectiveCondition
+      whitelist:
+        components:
+        - HijackTradeStationCondition
+    target: Buyer
+  - check:
+      !type:WhitelistCondition
+      blacklist:
+        components:
+        - SurplusBundle
+    target: Buyer
 
 - type: listing
   id: uplinkCHIMP
@@ -32,11 +38,13 @@
   categories:
   - UplinkObjective
   conditions:
-  - !type:BuyerObjectiveWhitelistCondition
+  - !type:ObjectiveCondition
+    target: Buyer
     whitelist:
       components:
       - SupercriticalAnomaliesCondition
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle

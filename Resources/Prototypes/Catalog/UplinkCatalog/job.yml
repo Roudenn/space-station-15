@@ -13,8 +13,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Botanist
 
 - type: listing
@@ -30,8 +31,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Chaplain
 
 - type: listing
@@ -47,8 +49,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Mime
     - Clown
 
@@ -65,8 +68,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Clown
 
 - type: listing
@@ -83,8 +87,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Clown
 
 - type: listing
@@ -100,8 +105,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Chef
     - Botanist
     - Clown
@@ -137,10 +143,12 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Janitor
-  - !type:BuyerWhitelistCondition
+  - !type:WhitelistCondition
+    target: Buyer
     blacklist:
       components:
       - SurplusBundle
@@ -179,8 +187,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Librarian
 
 - type: listing
@@ -197,8 +206,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Chef
     - Mime
 
@@ -216,8 +226,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Chaplain
 
 - type: listing
@@ -234,8 +245,9 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - MedicalDoctor
 
 - type: listing
@@ -251,6 +263,7 @@
   categories:
   - UplinkJob
   conditions:
-  - !type:BuyerJobCondition
-    whitelist:
+  - !type:JobCondition
+    target: Buyer
+    jobs:
     - Lawyer
